@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fichero de Referencia — HTML &amp; CSS</title>
+  <meta name="description" content="Guía documental de referencia sobre HTML y CSS: etiquetas, selectores y propiedades.">
+
+  <!-- Tipografías de Google Fonts: Fraunces (títulos), Inter (cuerpo), JetBrains Mono (código) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Hoja de estilos externa del proyecto -->
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- ======================================================
+       NAVEGACIÓN PRINCIPAL (fija arriba, enlaces internos)
+       ====================================================== -->
+  <nav class="nav-principal" aria-label="Navegación principal">
+    <div class="nav-principal__interior">
+      <span class="nav-principal__marca">fichero<span>.</span>web</span>
+      <ul class="nav-principal__lista">
+        <li><a href="#html-intro">HTML</a></li>
+        <li><a href="#html-tabla">Etiquetas</a></li>
+        <li><a href="#css-intro">CSS</a></li>
+        <li><a href="#css-sintaxis">Sintaxis</a></li>
+        <li><a href="#css-selectores">Selectores</a></li>
+        <li><a href="#css-insercion">Inserción</a></li>
+        <li><a href="#css-propiedades">Propiedades</a></li>
+        <li><a href="#css-extra">A fondo</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ======================================================
+       CABECERA / PORTADA DEL SITIO
+       ====================================================== -->
+  <header class="cabecera-sitio">
+    <span class="cabecera-sitio__etiqueta">Programación Web · Práctica documental</span>
+    <h1>Guía de referencia de <em>HTML</em> y <em>CSS</em></h1>
+    <p class="cabecera-sitio__intro">
+      Un fichero de consulta rápida con la estructura, las etiquetas y los selectores
+      que forman la base de toda página web: qué hace cada pieza, cómo se escribe
+      y un ejemplo funcional de cada una.
+    </p>
+  </header>
+
+  <!-- ======================================================
+       MAIN: contiene las dos grandes secciones del documento
+       ====================================================== -->
+  <main>
+
+    <!-- ====================================================
+         PARTE 1: SECCIÓN HTML
+         ==================================================== -->
+    <section class="seccion seccion--html" id="html-intro" aria-labelledby="titulo-html-intro">
+      <div class="seccion__cabecera">
+        <span class="sello sello--html">Parte 1</span>
+        <h2 id="titulo-html-intro">HTML — HyperText Markup Language</h2>
+      </div>
+
+      <p class="lead">
+        HTML es el lenguaje de marcado que da estructura al contenido de una página web.
+        No es un lenguaje de programación: no calcula ni decide, sino que <strong>etiqueta</strong>
+        cada parte del contenido (un título, un párrafo, una imagen, una lista) para que el
+        navegador sepa cómo interpretarlo y mostrarlo. Cada etiqueta comunica el
+        <em>significado</em> de lo que envuelve, no su apariencia visual; de eso se encarga CSS.
+      </p>
+
+      <div class="rejilla-2">
+        <div class="tarjeta">
+          <h3>¿Para qué sirve?</h3>
+          <p>
+            Sirve para construir el "esqueleto" de cualquier sitio web: define encabezados,
+            párrafos, enlaces, imágenes, tablas, formularios y la jerarquía general del
+            documento. Es la primera capa que carga el navegador antes de aplicar estilos
+            (CSS) o comportamiento (JavaScript).
+          </p>
+        </div>
+        <div class="tarjeta">
+          <h3>Anatomía de una etiqueta</h3>
+          <div class="bloque-codigo" data-lenguaje="html"><span class="tok-etiqueta">&lt;p</span> <span class="tok-atributo">class</span>=<span class="tok-valor">"nota"</span><span class="tok-etiqueta">&gt;</span>Texto del párrafo<span class="tok-etiqueta">&lt;/p&gt;</span></div>
+          <p style="font-size:0.9rem; color:var(--color-tinta-suave);">
+            Etiqueta de apertura, atributo con su valor, contenido y etiqueta de cierre.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         Tabla de etiquetas HTML (mínimo 30, aquí 32)
+         ==================================================== -->
+    <section class="seccion seccion--html" id="html-tabla" aria-labelledby="titulo-html-tabla">
+      <div class="seccion__cabecera">
+        <span class="sello sello--html">Catálogo</span>
+        <h2 id="titulo-html-tabla">Tabla de etiquetas HTML</h2>
+      </div>
+      <p class="lead">32 etiquetas documentadas con su función, un ejemplo de sintaxis y una referencia de video opcional.</p>
+
+      <div class="envoltorio-tabla">
+        <table>
+          <caption>Etiquetas HTML más utilizadas</caption>
+          <thead>
+            <tr>
+              <th scope="col">Tag</th>
+              <th scope="col">Descripción</th>
+              <th scope="col">Ejemplo</th>
+              <th scope="col">Video</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><code>&lt;html&gt;</code></td>
+              <td>Elemento raíz que envuelve todo el documento.</td>
+              <td><code>&lt;html lang="es"&gt;...&lt;/html&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;head&gt;</code></td>
+              <td>Contiene metadatos: título, enlaces a CSS, charset, etc.</td>
+              <td><code>&lt;head&gt;&lt;title&gt;Mi sitio&lt;/title&gt;&lt;/head&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;body&gt;</code></td>
+              <td>Contiene todo el contenido visible de la página.</td>
+              <td><code>&lt;body&gt;...&lt;/body&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;h1&gt;–&lt;h6&gt;</code></td>
+              <td>Encabezados de mayor (h1) a menor (h6) jerarquía.</td>
+              <td><code>&lt;h1&gt;Título principal&lt;/h1&gt;</code></td>
+              <td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td>
+            </tr>
+            <tr>
+              <td><code>&lt;p&gt;</code></td>
+              <td>Define un párrafo de texto.</td>
+              <td><code>&lt;p&gt;Este es un párrafo.&lt;/p&gt;</code></td>
+              <td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td>
+            </tr>
+            <tr>
+              <td><code>&lt;a&gt;</code></td>
+              <td>Crea un enlace o hipervínculo.</td>
+              <td><code>&lt;a href="https://ejemplo.com"&gt;Ir&lt;/a&gt;</code></td>
+              <td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td>
+            </tr>
+            <tr>
+              <td><code>&lt;img&gt;</code></td>
+              <td>Inserta una imagen; etiqueta de un solo cierre.</td>
+              <td><code>&lt;img src="foto.jpg" alt="Descripción"&gt;</code></td>
+              <td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td>
+            </tr>
+            <tr>
+              <td><code>&lt;div&gt;</code></td>
+              <td>Contenedor genérico de bloque, sin significado semántico propio.</td>
+              <td><code>&lt;div class="caja"&gt;...&lt;/div&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;span&gt;</code></td>
+              <td>Contenedor genérico en línea, útil para aplicar estilos puntuales.</td>
+              <td><code>&lt;span class="resaltado"&gt;texto&lt;/span&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;ul&gt;</code></td>
+              <td>Lista no ordenada (con viñetas).</td>
+              <td><code>&lt;ul&gt;&lt;li&gt;Café&lt;/li&gt;&lt;/ul&gt;</code></td>
+              <td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td>
+            </tr>
+            <tr>
+              <td><code>&lt;ol&gt;</code></td>
+              <td>Lista ordenada (numerada).</td>
+              <td><code>&lt;ol&gt;&lt;li&gt;Paso uno&lt;/li&gt;&lt;/ol&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;li&gt;</code></td>
+              <td>Elemento individual dentro de una lista (ul u ol).</td>
+              <td><code>&lt;li&gt;Elemento de lista&lt;/li&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;table&gt;</code></td>
+              <td>Crea una tabla de datos.</td>
+              <td><code>&lt;table&gt;&lt;tr&gt;&lt;td&gt;1&lt;/td&gt;&lt;/tr&gt;&lt;/table&gt;</code></td>
+              <td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td>
+            </tr>
+            <tr>
+              <td><code>&lt;tr&gt;</code></td>
+              <td>Define una fila dentro de una tabla.</td>
+              <td><code>&lt;tr&gt;&lt;td&gt;dato&lt;/td&gt;&lt;/tr&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;td&gt;</code></td>
+              <td>Celda de datos dentro de una fila de tabla.</td>
+              <td><code>&lt;td&gt;Contenido&lt;/td&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;th&gt;</code></td>
+              <td>Celda de encabezado de tabla (texto en negrita por defecto).</td>
+              <td><code>&lt;th scope="col"&gt;Nombre&lt;/th&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;form&gt;</code></td>
+              <td>Contenedor de un formulario interactivo.</td>
+              <td><code>&lt;form action="/enviar" method="post"&gt;...&lt;/form&gt;</code></td>
+              <td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td>
+            </tr>
+            <tr>
+              <td><code>&lt;input&gt;</code></td>
+              <td>Campo de entrada de datos; cambia de tipo con el atributo <code>type</code>.</td>
+              <td><code>&lt;input type="email" name="correo"&gt;</code></td>
+              <td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td>
+            </tr>
+            <tr>
+              <td><code>&lt;label&gt;</code></td>
+              <td>Etiqueta descriptiva asociada a un campo de formulario.</td>
+              <td><code>&lt;label for="correo"&gt;Correo&lt;/label&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;button&gt;</code></td>
+              <td>Botón interactivo, usado para enviar o disparar acciones.</td>
+              <td><code>&lt;button type="submit"&gt;Enviar&lt;/button&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;select&gt;</code></td>
+              <td>Crea una lista desplegable de opciones.</td>
+              <td><code>&lt;select&gt;&lt;option&gt;Sí&lt;/option&gt;&lt;/select&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;header&gt;</code></td>
+              <td>Encabezado semántico de una página o sección.</td>
+              <td><code>&lt;header&gt;&lt;h1&gt;Mi sitio&lt;/h1&gt;&lt;/header&gt;</code></td>
+              <td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td>
+            </tr>
+            <tr>
+              <td><code>&lt;nav&gt;</code></td>
+              <td>Bloque semántico que agrupa enlaces de navegación.</td>
+              <td><code>&lt;nav&gt;&lt;a href="#inicio"&gt;Inicio&lt;/a&gt;&lt;/nav&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;main&gt;</code></td>
+              <td>Contenido principal único de la página (no repetible).</td>
+              <td><code>&lt;main&gt;...&lt;/main&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;section&gt;</code></td>
+              <td>Agrupa contenido temáticamente relacionado.</td>
+              <td><code>&lt;section&gt;&lt;h2&gt;Servicios&lt;/h2&gt;&lt;/section&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;article&gt;</code></td>
+              <td>Contenido independiente y autocontenible (un post, una noticia).</td>
+              <td><code>&lt;article&gt;&lt;h2&gt;Noticia&lt;/h2&gt;&lt;/article&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;footer&gt;</code></td>
+              <td>Pie de página o de sección, con datos de cierre.</td>
+              <td><code>&lt;footer&gt;&copy; 2026&lt;/footer&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;strong&gt;</code></td>
+              <td>Marca texto con importancia tipográfica fuerte (negritas).</td>
+              <td><code>&lt;strong&gt;Importante&lt;/strong&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;em&gt;</code></td>
+              <td>Marca texto con énfasis (cursiva).</td>
+              <td><code>&lt;em&gt;Énfasis&lt;/em&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;br&gt;</code></td>
+              <td>Inserta un salto de línea dentro de un bloque de texto.</td>
+              <td><code>Línea uno&lt;br&gt;Línea dos</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;hr&gt;</code></td>
+              <td>Inserta una línea divisoria temática horizontal.</td>
+              <td><code>&lt;hr&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+            <tr>
+              <td><code>&lt;iframe&gt;</code></td>
+              <td>Incrusta otro documento HTML dentro de la página actual.</td>
+              <td><code>&lt;iframe src="mapa.html"&gt;&lt;/iframe&gt;</code></td>
+              <td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td>
+            </tr>
+            <tr>
+              <td><code>&lt;video&gt;</code></td>
+              <td>Incrusta contenido de video reproducible.</td>
+              <td><code>&lt;video src="clip.mp4" controls&gt;&lt;/video&gt;</code></td>
+              <td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td>
+            </tr>
+            <tr>
+              <td><code>&lt;script&gt;</code></td>
+              <td>Incluye o referencia código JavaScript.</td>
+              <td><code>&lt;script src="app.js"&gt;&lt;/script&gt;</code></td>
+              <td class="col-video"><span class="no-disponible">No disponible</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <a class="volver-arriba" href="#">↑ Volver al inicio</a>
+    </section>
+
+    <!-- ====================================================
+         PARTE 2: SECCIÓN CSS
+         ==================================================== -->
+    <section class="seccion seccion--css" id="css-intro" aria-labelledby="titulo-css-intro">
+      <div class="seccion__cabecera">
+        <span class="sello sello--css">Parte 2</span>
+        <h2 id="titulo-css-intro">CSS — Cascading Style Sheets</h2>
+      </div>
+
+      <p class="lead">
+        CSS (hojas de estilo en cascada) es el lenguaje que define <strong>cómo se ve</strong>
+        el contenido marcado en HTML: colores, tipografías, espaciados, tamaños, posiciones
+        y animaciones. Se llama "en cascada" porque las reglas se aplican siguiendo un orden
+        de prioridad: cuando varias reglas afectan al mismo elemento, gana la combinación de
+        <em>origen, especificidad y orden de aparición</em> en el código.
+      </p>
+
+      <div class="tarjeta">
+        <h3>Su función en el desarrollo web</h3>
+        <p>
+          CSS separa el contenido (HTML) de la presentación. Esto permite reutilizar la misma
+          estructura HTML con distintos estilos, mantener el código más organizado y adaptar
+          una misma página a diferentes tamaños de pantalla sin tocar el marcado.
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================
+         Sintaxis y estructura de una regla CSS
+         ==================================================== -->
+    <section class="seccion seccion--css" id="css-sintaxis" aria-labelledby="titulo-css-sintaxis">
+      <div class="seccion__cabecera">
+        <span class="sello sello--css">2.1</span>
+        <h2 id="titulo-css-sintaxis">Sintaxis y estructura de una regla CSS</h2>
+      </div>
+
+      <p class="lead">
+        Toda regla CSS se compone de un <strong>selector</strong> (qué elemento se va a
+        estilizar) y un <strong>bloque de declaración</strong> entre llaves, que contiene una
+        o varias declaraciones formadas por una <strong>propiedad</strong> y un
+        <strong>valor</strong>, separados por dos puntos y terminados en punto y coma.
+      </p>
+
+      <div class="diagrama-sintaxis">
+        <p class="diagrama-sintaxis__formula">
+          <span class="pieza pieza--selector">selector</span>
+          <span class="pieza--puntuacion">{</span>
+          <span class="pieza pieza--propiedad">propiedad</span><span class="pieza--puntuacion">:</span>
+          <span class="pieza pieza--valor">valor</span><span class="pieza--puntuacion">;</span>
+          <span class="pieza--puntuacion">}</span>
+        </p>
+        <ul class="diagrama-sintaxis__leyenda">
+          <li><span class="punto" style="background:#f2a679;"></span>Selector — a qué elemento aplica</li>
+          <li><span class="punto" style="background:#7fc9b0;"></span>Propiedad — qué característica cambia</li>
+          <li><span class="punto" style="background:#9fdca0;"></span>Valor — con qué valor se cambia</li>
+        </ul>
+      </div>
+
+      <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">p</span> {
+  <span class="tok-propiedad">color</span>: <span class="tok-valor">#211c16</span>;       <span class="tok-comentario">/* propiedad: valor; */</span>
+  <span class="tok-propiedad">font-size</span>: <span class="tok-valor">1rem</span>;
+}</div>
+      <p style="font-size:0.92rem; color:var(--color-tinta-suave); max-width:60ch;">
+        Esta regla selecciona todos los elementos <code>&lt;p&gt;</code> y declara dos
+        propiedades: el color del texto y el tamaño de fuente.
+      </p>
+      <a class="volver-arriba" href="#">↑ Volver al inicio</a>
+    </section>
+    <!-- ====================================================
+         Tipos de selectores CSS
+         ==================================================== -->
+    <section class="seccion seccion--css" id="css-selectores" aria-labelledby="titulo-css-selectores">
+      <div class="seccion__cabecera">
+        <span class="sello sello--css">2.2</span>
+        <h2 id="titulo-css-selectores">Tipos de selectores</h2>
+      </div>
+      <p class="lead">Los selectores determinan a qué elementos del HTML se les aplica una regla. Existen cinco grandes familias.</p>
+
+      <!-- ---- Selectores simples ---- -->
+      <div class="subseccion">
+        <h3>Selectores simples</h3>
+        <p class="lead">Apuntan a un elemento por su tipo, clase, identificador o de forma universal.</p>
+
+        <div class="ficha-selector">
+          <h4>Elemento (tipo)</h4>
+          <p>Selecciona todas las etiquetas de un tipo determinado.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">p</span> { <span class="tok-propiedad">line-height</span>: <span class="tok-valor">1.6</span>; }</div>
+        </div>
+
+        <div class="ficha-selector">
+          <h4>Clase</h4>
+          <p>Selecciona elementos que tengan un atributo <code>class</code> específico. Se antepone un punto.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">.tarjeta</span> { <span class="tok-propiedad">padding</span>: <span class="tok-valor">1rem</span>; }</div>
+        </div>
+
+        <div class="ficha-selector">
+          <h4>ID</h4>
+          <p>Selecciona un único elemento con un atributo <code>id</code> específico. Se antepone una almohadilla.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">#menu-principal</span> { <span class="tok-propiedad">position</span>: <span class="tok-valor">sticky</span>; }</div>
+        </div>
+
+        <div class="ficha-selector">
+          <h4>Universal</h4>
+          <p>Selecciona absolutamente todos los elementos del documento. Se usa con el asterisco.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">*</span> { <span class="tok-propiedad">box-sizing</span>: <span class="tok-valor">border-box</span>; }</div>
+        </div>
+      </div>
+
+      <!-- ---- Selectores combinadores ---- -->
+      <div class="subseccion">
+        <h3>Selectores combinadores</h3>
+        <p class="lead">Combinan dos o más selectores para describir relaciones entre elementos.</p>
+
+        <div class="ficha-selector">
+          <h4>Descendiente (espacio)</h4>
+          <p>Selecciona un elemento que esté dentro de otro, sin importar el nivel de anidación.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">nav a</span> { <span class="tok-propiedad">text-decoration</span>: <span class="tok-valor">none</span>; }</div>
+        </div>
+
+        <div class="ficha-selector">
+          <h4>Hijo directo (&gt;)</h4>
+          <p>Selecciona solo los elementos que son hijos inmediatos del elemento padre indicado.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">ul &gt; li</span> { <span class="tok-propiedad">list-style</span>: <span class="tok-valor">none</span>; }</div>
+        </div>
+
+        <div class="ficha-selector">
+          <h4>Hermano adyacente (+)</h4>
+          <p>Selecciona el elemento que viene inmediatamente después de otro, al mismo nivel.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">h2 + p</span> { <span class="tok-propiedad">margin-top</span>: <span class="tok-valor">0</span>; }</div>
+        </div>
+
+        <div class="ficha-selector">
+          <h4>Hermano general (~)</h4>
+          <p>Selecciona todos los elementos hermanos que vienen después de otro, no solo el inmediato.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">h2 ~ p</span> { <span class="tok-propiedad">color</span>: <span class="tok-valor">#5a5247</span>; }</div>
+        </div>
+      </div>
+
+      <!-- ---- Pseudoclases ---- -->
+      <div class="subseccion">
+        <h3>Selectores de pseudoclase</h3>
+        <p class="lead">Seleccionan elementos según un estado o posición, no según su marcado.</p>
+
+        <div class="ficha-selector">
+          <h4>:hover</h4>
+          <p>Aplica el estilo mientras el cursor está sobre el elemento.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">tbody tr:hover</span> { <span class="tok-propiedad">background</span>: <span class="tok-valor">#f6e4dc</span>; }</div>
+        </div>
+
+        <div class="ficha-selector">
+          <h4>:nth-child()</h4>
+          <p>Selecciona elementos según su posición numérica entre sus hermanos.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">tr:nth-child(even)</span> { <span class="tok-propiedad">background</span>: <span class="tok-valor">#f2efe6</span>; }</div>
+        </div>
+
+        <div class="ficha-selector">
+          <h4>:not()</h4>
+          <p>Selecciona todos los elementos que NO cumplen el selector indicado dentro del paréntesis.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">li:not(.activo)</span> { <span class="tok-propiedad">opacity</span>: <span class="tok-valor">0.6</span>; }</div>
+        </div>
+
+        <div class="ficha-selector">
+          <h4>:first-child / :last-child</h4>
+          <p>Seleccionan el primer o el último elemento dentro de su contenedor.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">li:first-child</span> { <span class="tok-propiedad">font-weight</span>: <span class="tok-valor">700</span>; }</div>
+        </div>
+
+        <div class="ficha-selector">
+          <h4>:focus-visible</h4>
+          <p>Aplica el estilo solo cuando el elemento recibe foco mediante teclado, mejorando la accesibilidad.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">a:focus-visible</span> { <span class="tok-propiedad">outline</span>: <span class="tok-valor">2px solid #c75d3a</span>; }</div>
+        </div>
+      </div>
+
+      <!-- ---- Pseudoelementos ---- -->
+      <div class="subseccion">
+        <h3>Selectores de pseudoelementos</h3>
+        <p class="lead">Seleccionan una parte específica de un elemento, no el elemento completo.</p>
+
+        <div class="ficha-selector">
+          <h4>::before</h4>
+          <p>Inserta contenido generado antes del contenido real de un elemento.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">.bloque-codigo::before</span> { <span class="tok-propiedad">content</span>: <span class="tok-valor">attr(data-lenguaje)</span>; }</div>
+        </div>
+
+        <div class="ficha-selector">
+          <h4>::after</h4>
+          <p>Inserta contenido generado después del contenido real de un elemento.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">.demo::after</span> { <span class="tok-propiedad">content</span>: <span class="tok-valor">"✓"</span>; }</div>
+        </div>
+
+        <div class="ficha-selector">
+          <h4>::first-line</h4>
+          <p>Aplica un estilo únicamente a la primera línea visible de un bloque de texto.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">p::first-line</span> { <span class="tok-propiedad">font-weight</span>: <span class="tok-valor">600</span>; }</div>
+        </div>
+
+        <div class="ficha-selector">
+          <h4>::selection</h4>
+          <p>Aplica un estilo al fragmento de texto que el usuario selecciona con el mouse.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">::selection</span> { <span class="tok-propiedad">background</span>: <span class="tok-valor">#c75d3a</span>; }</div>
+        </div>
+      </div>
+
+      <!-- ---- Selectores de atributo ---- -->
+      <div class="subseccion">
+        <h3>Selectores de atributos</h3>
+        <p class="lead">Seleccionan elementos según la presencia o el valor de un atributo HTML.</p>
+
+        <div class="ficha-selector">
+          <h4>[atributo]</h4>
+          <p>Selecciona elementos que poseen el atributo indicado, sin importar su valor.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">[target]</span> { <span class="tok-propiedad">color</span>: <span class="tok-valor">#3b5ba9</span>; }</div>
+        </div>
+
+        <div class="ficha-selector">
+          <h4>[atributo="valor"]</h4>
+          <p>Selecciona elementos cuyo atributo coincide exactamente con el valor indicado.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">[type="submit"]</span> { <span class="tok-propiedad">cursor</span>: <span class="tok-valor">pointer</span>; }</div>
+        </div>
+
+        <div class="ficha-selector">
+          <h4>[atributo^="valor"]</h4>
+          <p>Selecciona elementos cuyo atributo empieza con el valor indicado.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">[href^="https"]</span> { <span class="tok-propiedad">font-weight</span>: <span class="tok-valor">600</span>; }</div>
+        </div>
+
+        <div class="ficha-selector">
+          <h4>[atributo$="valor"]</h4>
+          <p>Selecciona elementos cuyo atributo termina con el valor indicado.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">[href$=".pdf"]</span> { <span class="tok-propiedad">color</span>: <span class="tok-valor">#c75d3a</span>; }</div>
+        </div>
+      </div>
+      <a class="volver-arriba" href="#">↑ Volver al inicio</a>
+    </section>
+    <!-- ====================================================
+         Formas de insertar CSS
+         ==================================================== -->
+    <section class="seccion seccion--css" id="css-insercion" aria-labelledby="titulo-css-insercion">
+      <div class="seccion__cabecera">
+        <span class="sello sello--css">2.3</span>
+        <h2 id="titulo-css-insercion">Formas de insertar CSS</h2>
+      </div>
+      <p class="lead">CSS puede vincularse a un documento HTML de tres maneras distintas, cada una con un uso recomendado.</p>
+
+      <div class="rejilla-3">
+        <div class="tarjeta">
+          <h3>Externo</h3>
+          <p style="font-size:0.93rem; color:var(--color-tinta-suave);">Un archivo <code>.css</code> aparte, enlazado desde el <code>&lt;head&gt;</code>. Es la forma recomendada: separa estructura y diseño, y permite reutilizar el mismo archivo en varias páginas.</p>
+          <div class="bloque-codigo" data-lenguaje="html"><span class="tok-etiqueta">&lt;link</span> <span class="tok-atributo">rel</span>=<span class="tok-valor">"stylesheet"</span> <span class="tok-atributo">href</span>=<span class="tok-valor">"estilos.css"</span><span class="tok-etiqueta">&gt;</span></div>
+        </div>
+
+        <div class="tarjeta">
+          <h3>Interno / embebido</h3>
+          <p style="font-size:0.93rem; color:var(--color-tinta-suave);">Reglas CSS escritas dentro de una etiqueta <code>&lt;style&gt;</code> en el <code>&lt;head&gt;</code> del mismo documento. Útil para estilos exclusivos de una sola página.</p>
+          <div class="bloque-codigo" data-lenguaje="html"><span class="tok-etiqueta">&lt;style&gt;</span>
+  <span class="tok-selector">body</span> { <span class="tok-propiedad">margin</span>: <span class="tok-valor">0</span>; }
+<span class="tok-etiqueta">&lt;/style&gt;</span></div>
+        </div>
+
+        <div class="tarjeta">
+          <h3>En línea (inline)</h3>
+          <p style="font-size:0.93rem; color:var(--color-tinta-suave);">Se escribe directamente en el atributo <code>style</code> de una etiqueta puntual. Tiene la mayor especificidad, pero dificulta el mantenimiento; se recomienda evitarlo salvo casos muy concretos.</p>
+          <div class="bloque-codigo" data-lenguaje="html"><span class="tok-etiqueta">&lt;p</span> <span class="tok-atributo">style</span>=<span class="tok-valor">"color: red;"</span><span class="tok-etiqueta">&gt;</span>Aviso<span class="tok-etiqueta">&lt;/p&gt;</span></div>
+        </div>
+      </div>
+      <a class="volver-arriba" href="#">↑ Volver al inicio</a>
+    </section>
+    <!-- ====================================================
+         Tabla de propiedades CSS (mínimo 30, organizadas por categoría)
+         ==================================================== -->
+    <section class="seccion seccion--css" id="css-propiedades" aria-labelledby="titulo-css-propiedades">
+      <div class="seccion__cabecera">
+        <span class="sello sello--css">Catálogo</span>
+        <h2 id="titulo-css-propiedades">Tabla de propiedades CSS más utilizadas</h2>
+      </div>
+      <p class="lead">32 propiedades organizadas en cuatro categorías, con su función, un ejemplo de uso y video opcional.</p>
+
+      <div class="envoltorio-tabla">
+        <table>
+          <caption>Texto y fuente</caption>
+          <thead>
+            <tr><th scope="col">Propiedad</th><th scope="col">Descripción</th><th scope="col">Ejemplo</th><th scope="col">Video</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>color</code></td><td>Define el color del texto.</td><td><code>color: #211c16;</code></td><td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td></tr>
+            <tr><td><code>font-family</code></td><td>Establece la tipografía del texto.</td><td><code>font-family: "Inter", sans-serif;</code></td><td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td></tr>
+            <tr><td><code>font-size</code></td><td>Define el tamaño del texto.</td><td><code>font-size: 1.2rem;</code></td><td class="col-video"><span class="no-disponible">No disponible</span></td></tr>
+            <tr><td><code>font-weight</code></td><td>Controla el grosor de la fuente (normal, negrita, valores numéricos).</td><td><code>font-weight: 700;</code></td><td class="col-video"><span class="no-disponible">No disponible</span></td></tr>
+            <tr><td><code>font-style</code></td><td>Aplica estilo cursivo u oblicuo al texto.</td><td><code>font-style: italic;</code></td><td class="col-video"><span class="no-disponible">No disponible</span></td></tr>
+            <tr><td><code>text-align</code></td><td>Alinea el texto horizontalmente dentro de su contenedor.</td><td><code>text-align: center;</code></td><td class="col-video"><span class="no-disponible">No disponible</span></td></tr>
+            <tr><td><code>text-decoration</code></td><td>Agrega o quita decoraciones de texto (subrayado, tachado).</td><td><code>text-decoration: none;</code></td><td class="col-video"><span class="no-disponible">No disponible</span></td></tr>
+            <tr><td><code>text-transform</code></td><td>Cambia las mayúsculas/minúsculas del texto visualmente.</td><td><code>text-transform: uppercase;</code></td><td class="col-video"><span class="no-disponible">No disponible</span></td></tr>
+            <tr><td><code>line-height</code></td><td>Define la altura de línea, mejora la legibilidad de párrafos.</td><td><code>line-height: 1.6;</code></td><td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td></tr>
+            <tr><td><code>letter-spacing</code></td><td>Ajusta el espaciado entre caracteres.</td><td><code>letter-spacing: 0.05em;</code></td><td class="col-video"><span class="no-disponible">No disponible</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="envoltorio-tabla">
+        <table>
+          <caption>Fondo y color</caption>
+          <thead>
+            <tr><th scope="col">Propiedad</th><th scope="col">Descripción</th><th scope="col">Ejemplo</th><th scope="col">Video</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>background-color</code></td><td>Define el color de fondo de un elemento.</td><td><code>background-color: #f7f3e9;</code></td><td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td></tr>
+            <tr><td><code>background-image</code></td><td>Establece una imagen o degradado como fondo.</td><td><code>background-image: linear-gradient(...);</code></td><td class="col-video"><span class="no-disponible">No disponible</span></td></tr>
+            <tr><td><code>background-size</code></td><td>Controla el tamaño de la imagen de fondo.</td><td><code>background-size: cover;</code></td><td class="col-video"><span class="no-disponible">No disponible</span></td></tr>
+            <tr><td><code>background-position</code></td><td>Define la posición de la imagen de fondo dentro del elemento.</td><td><code>background-position: center;</code></td><td class="col-video"><span class="no-disponible">No disponible</span></td></tr>
+            <tr><td><code>opacity</code></td><td>Controla la transparencia general de un elemento.</td><td><code>opacity: 0.6;</code></td><td class="col-video"><span class="no-disponible">No disponible</span></td></tr>
+            <tr><td><code>box-shadow</code></td><td>Agrega una sombra alrededor de la caja del elemento.</td><td><code>box-shadow: 0 4px 12px rgba(0,0,0,.2);</code></td><td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="envoltorio-tabla">
+        <table>
+          <caption>Modelo de caja (margin, padding, border, width, height)</caption>
+          <thead>
+            <tr><th scope="col">Propiedad</th><th scope="col">Descripción</th><th scope="col">Ejemplo</th><th scope="col">Video</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>margin</code></td><td>Espacio exterior entre el elemento y sus vecinos.</td><td><code>margin: 1rem auto;</code></td><td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td></tr>
+            <tr><td><code>padding</code></td><td>Espacio interior entre el borde y el contenido del elemento.</td><td><code>padding: 1.5rem;</code></td><td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td></tr>
+            <tr><td><code>border</code></td><td>Define grosor, estilo y color del borde de un elemento.</td><td><code>border: 1px solid #d8cdb3;</code></td><td class="col-video"><span class="no-disponible">No disponible</span></td></tr>
+            <tr><td><code>border-radius</code></td><td>Redondea las esquinas del elemento.</td><td><code>border-radius: 8px;</code></td><td class="col-video"><span class="no-disponible">No disponible</span></td></tr>
+            <tr><td><code>width</code></td><td>Define el ancho del elemento.</td><td><code>width: 100%;</code></td><td class="col-video"><span class="no-disponible">No disponible</span></td></tr>
+            <tr><td><code>height</code></td><td>Define el alto del elemento.</td><td><code>height: 100vh;</code></td><td class="col-video"><span class="no-disponible">No disponible</span></td></tr>
+            <tr><td><code>box-sizing</code></td><td>Determina si el padding y el borde se suman o no al ancho declarado.</td><td><code>box-sizing: border-box;</code></td><td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td></tr>
+            <tr><td><code>max-width</code></td><td>Limita el ancho máximo que puede alcanzar un elemento.</td><td><code>max-width: 1180px;</code></td><td class="col-video"><span class="no-disponible">No disponible</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="envoltorio-tabla">
+        <table>
+          <caption>Posicionamiento y layout</caption>
+          <thead>
+            <tr><th scope="col">Propiedad</th><th scope="col">Descripción</th><th scope="col">Ejemplo</th><th scope="col">Video</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>display</code></td><td>Define el tipo de caja de renderizado (block, flex, grid, none...).</td><td><code>display: flex;</code></td><td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td></tr>
+            <tr><td><code>position</code></td><td>Define el método de posicionamiento (static, relative, absolute, fixed, sticky).</td><td><code>position: sticky;</code></td><td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td></tr>
+            <tr><td><code>top / left</code></td><td>Desplazan un elemento posicionado desde el borde indicado.</td><td><code>top: 0; left: 0;</code></td><td class="col-video"><span class="no-disponible">No disponible</span></td></tr>
+            <tr><td><code>z-index</code></td><td>Controla el orden de apilamiento entre elementos superpuestos.</td><td><code>z-index: 50;</code></td><td class="col-video"><span class="no-disponible">No disponible</span></td></tr>
+            <tr><td><code>flex-direction</code></td><td>Define el eje principal en que se acomodan los elementos flex.</td><td><code>flex-direction: row;</code></td><td class="col-video"><span class="no-disponible">No disponible</span></td></tr>
+            <tr><td><code>justify-content</code></td><td>Alinea elementos a lo largo del eje principal de flexbox.</td><td><code>justify-content: space-between;</code></td><td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td></tr>
+            <tr><td><code>align-items</code></td><td>Alinea elementos a lo largo del eje transversal de flexbox.</td><td><code>align-items: center;</code></td><td class="col-video"><span class="no-disponible">No disponible</span></td></tr>
+            <tr><td><code>grid-template-columns</code></td><td>Define el número y tamaño de columnas en un contenedor grid.</td><td><code>grid-template-columns: 1fr 1fr;</code></td><td class="col-video"><a class="enlace-video" href="#" onclick="return false;">▶ Ver video</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <a class="volver-arriba" href="#">↑ Volver al inicio</a>
+    </section>
+    <!-- ====================================================
+         Sección adicional
+         ==================================================== -->
+    <section class="seccion seccion--css" id="css-extra" aria-labelledby="titulo-css-extra">
+      <div class="seccion__cabecera">
+        <span class="sello sello--css">2.4</span>
+        <h2 id="titulo-css-extra">A fondo: conceptos que conviene dominar</h2>
+      </div>
+      <p class="lead">Cinco ideas que aparecen constantemente al trabajar con CSS en proyectos reales.</p>
+
+      <div class="tarjetas-extra">
+        <div class="tarjeta-extra">
+          <h4>Especificidad en CSS</h4>
+          <p>Decide qué regla "gana" cuando varias aplican al mismo elemento. Se calcula sumando puntos por tipo de selector:</p>
+          <ul>
+            <li><strong>IDs:</strong> mayor peso (#id)</li>
+            <li><strong>Clases, atributos, pseudoclases:</strong> peso medio (.clase, [attr], :hover)</li>
+            <li><strong>Elementos y pseudoelementos:</strong> menor peso (div, ::before)</li>
+          </ul>
+          <p>El estilo en línea supera a todos, y <code>!important</code> rompe el orden normal de la cascada.</p>
+        </div>
+
+        <div class="tarjeta-extra">
+          <h4>Unidades de medida</h4>
+          <p>No todas las unidades se comportan igual:</p>
+          <ul>
+            <li><strong>px:</strong> píxeles fijos, no escalan con el usuario.</li>
+            <li><strong>em:</strong> relativa al tamaño de fuente del elemento padre.</li>
+            <li><strong>rem:</strong> relativa al tamaño de fuente raíz (<code>html</code>), más predecible.</li>
+            <li><strong>%:</strong> relativa al tamaño del contenedor.</li>
+          </ul>
+        </div>
+
+        <div class="tarjeta-extra">
+          <h4>Flexbox y Grid (conceptos básicos)</h4>
+          <p><strong>Flexbox</strong> organiza elementos en una sola dirección (fila o columna), ideal para barras de navegación o tarjetas en línea.</p>
+          <p><strong>Grid</strong> organiza en dos dimensiones (filas y columnas) a la vez, ideal para layouts completos de página.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">.contenedor</span> { <span class="tok-propiedad">display</span>: <span class="tok-valor">grid</span>; }</div>
+        </div>
+
+        <div class="tarjeta-extra">
+          <h4>Media queries (responsividad)</h4>
+          <p>Permiten aplicar reglas CSS distintas según el ancho de la pantalla, base de cualquier diseño responsivo.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">@media (max-width: 600px)</span> {
+  <span class="tok-selector">body</span> { <span class="tok-propiedad">font-size</span>: <span class="tok-valor">16px</span>; }
+}</div>
+        </div>
+
+        <div class="tarjeta-extra">
+          <h4>Animaciones y transiciones</h4>
+          <p><code>transition</code> anima el cambio entre dos estados (por ejemplo, al pasar el mouse). <code>@keyframes</code> permite animaciones más complejas y controladas por etapas.</p>
+          <div class="bloque-codigo" data-lenguaje="css"><span class="tok-selector">a</span> { <span class="tok-propiedad">transition</span>: <span class="tok-valor">color .2s ease</span>; }</div>
+        </div>
+      </div>
+      <a class="volver-arriba" href="#">↑ Volver al inicio</a>
+    </section>
+
+  </main>
+
+  <!-- ======================================================
+       PIE DE PÁGINA
+       ====================================================== -->
+  <footer class="pie-sitio">
+    <p>Práctica de Programación Web — Documentación HTML y CSS, sin frameworks.</p>
+    <p><a href="#css-extra">Última sección ↓</a></p>
+  </footer>
+
+</body>
+</html>

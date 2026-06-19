@@ -1,0 +1,597 @@
+/* ==========================================================================
+   FICHERO DE REFERENCIA — HTML & CSS
+   Hoja de estilos principal
+   --------------------------------------------------------------------------
+   Concepto visual: la página imita una libreta/fichero de consulta técnica
+   impresa. Fondo "papel", tinta oscura, y dos colores de "sello" que
+   distinguen el archivo de HTML (azul) del archivo de CSS (verde), más un
+   acento terracota para resaltados generales. El código vive en bloques
+   monoespaciados que imitan tarjetas perforadas / fichas de catálogo.
+   ========================================================================== */
+
+/* ---- 1. VARIABLES GLOBALES (custom properties) -------------------------- */
+:root {
+  /* Paleta de color */
+  --color-papel: #f7f3e9;
+  --color-papel-sombra: #ecE4cf;
+  --color-tinta: #211c16;
+  --color-tinta-suave: #5a5247;
+  --color-linea: #d8cdb3;
+
+  --color-html: #3b5ba9;       /* sello azul — sección HTML */
+  --color-html-suave: #e7ecf7;
+  --color-css: #2d5f4c;        /* sello verde — sección CSS */
+  --color-css-suave: #e4ece8;
+  --color-acento: #c75d3a;     /* terracota — resaltados y acciones */
+  --color-acento-suave: #f6e4dc;
+
+  /* Tipografía */
+  --fuente-titulo: "Fraunces", Georgia, "Times New Roman", serif;
+  --fuente-cuerpo: "Inter", -apple-system, "Segoe UI", sans-serif;
+  --fuente-codigo: "JetBrains Mono", "Courier New", monospace;
+
+  /* Espaciado base */
+  --espacio-xs: 0.5rem;
+  --espacio-sm: 1rem;
+  --espacio-md: 1.75rem;
+  --espacio-lg: 3rem;
+  --espacio-xl: 5rem;
+
+  /* Otros */
+  --radio-borde: 3px;
+  --sombra-ficha: 0 1px 0 var(--color-linea), 0 8px 24px -16px rgba(33, 28, 22, 0.35);
+  --ancho-maximo: 1180px;
+}
+
+/* ---- 2. RESET BÁSICO ----------------------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5.5rem; /* evita que el menú fijo tape el destino del ancla */
+}
+
+body {
+  background-color: var(--color-papel);
+  color: var(--color-tinta);
+  font-family: var(--fuente-cuerpo);
+  line-height: 1.65;
+  font-size: 17px;
+  /* textura de papel sutil con gradientes repetidos, sin imágenes externas */
+  background-image:
+    linear-gradient(180deg, rgba(33,28,22,0.025) 1px, transparent 1px);
+  background-size: 100% 2.2rem;
+}
+
+img,
+svg {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  color: var(--color-acento);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+}
+
+ul,
+ol {
+  list-style-position: inside;
+}
+
+/* ---- 3. UTILIDADES DE TIPOGRAFÍA ----------------------------------------- */
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--fuente-titulo);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--color-tinta);
+}
+
+h1 { font-size: clamp(2.4rem, 5vw, 3.6rem); font-weight: 700; }
+h2 { font-size: clamp(1.7rem, 3.2vw, 2.3rem); }
+h3 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); }
+h4 { font-size: 1.05rem; letter-spacing: 0.02em; }
+
+p { max-width: 70ch; }
+
+code {
+  font-family: var(--fuente-codigo);
+  background: var(--color-papel-sombra);
+  padding: 0.1em 0.4em;
+  border-radius: var(--radio-borde);
+  font-size: 0.9em;
+}
+
+/* ---- 4. CABECERA DEL SITIO ------------------------------------------------ */
+.cabecera-sitio {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: var(--espacio-xl) var(--espacio-lg) var(--espacio-lg);
+}
+
+.cabecera-sitio__etiqueta {
+  display: inline-block;
+  font-family: var(--fuente-codigo);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-tinta-suave);
+  border: 1px solid var(--color-linea);
+  padding: 0.3em 0.7em;
+  border-radius: 999px;
+  margin-bottom: var(--espacio-sm);
+}
+
+.cabecera-sitio h1 {
+  max-width: 18ch;
+  margin-bottom: var(--espacio-sm);
+}
+
+.cabecera-sitio h1 em {
+  font-style: normal;
+  color: var(--color-acento);
+}
+
+.cabecera-sitio__intro {
+  max-width: 62ch;
+  font-size: 1.1rem;
+  color: var(--color-tinta-suave);
+}
+
+/* ---- 5. NAVEGACIÓN -------------------------------------------------------- */
+.nav-principal {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(247, 243, 233, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--color-linea);
+}
+
+.nav-principal__interior {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: 0 var(--espacio-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--espacio-md);
+  flex-wrap: wrap;
+}
+
+.nav-principal__marca {
+  font-family: var(--fuente-titulo);
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 0.9rem 0;
+  white-space: nowrap;
+}
+
+.nav-principal__marca span {
+  color: var(--color-acento);
+}
+
+.nav-principal__lista {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.6rem 0;
+}
+
+.nav-principal__lista a {
+  display: inline-block;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--color-tinta);
+  text-decoration: none;
+  padding: 0.45em 0.8em;
+  border-radius: var(--radio-borde);
+}
+
+.nav-principal__lista a:hover,
+.nav-principal__lista a:focus-visible {
+  background: var(--color-tinta);
+  color: var(--color-papel);
+}
+
+/* ---- 6. SECCIONES GENERALES ----------------------------------------------- */
+.seccion {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: var(--espacio-xl) var(--espacio-lg);
+  border-top: 1px solid var(--color-linea);
+}
+
+.seccion__cabecera {
+  display: flex;
+  align-items: baseline;
+  gap: var(--espacio-sm);
+  margin-bottom: var(--espacio-md);
+  flex-wrap: wrap;
+}
+
+.sello {
+  font-family: var(--fuente-codigo);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.25em 0.6em;
+  border-radius: var(--radio-borde);
+  font-weight: 700;
+}
+
+.sello--html { background: var(--color-html-suave); color: var(--color-html); }
+.sello--css  { background: var(--color-css-suave);  color: var(--color-css); }
+
+.seccion--html { border-top-color: var(--color-html); border-top-width: 3px; }
+.seccion--css  { border-top-color: var(--color-css);  border-top-width: 3px; }
+
+.subseccion {
+  margin-top: var(--espacio-lg);
+}
+
+.subseccion h3 {
+  margin-bottom: var(--espacio-xs);
+}
+
+.lead {
+  font-size: 1.08rem;
+  color: var(--color-tinta-suave);
+  max-width: 68ch;
+  margin-bottom: var(--espacio-md);
+}
+
+/* ---- 7. BLOQUES DE CÓDIGO -------------------------------------------------- */
+.bloque-codigo {
+  background: var(--color-tinta);
+  color: #f3ece0;
+  font-family: var(--fuente-codigo);
+  font-size: 0.88rem;
+  line-height: 1.6;
+  padding: var(--espacio-sm) var(--espacio-md);
+  border-radius: var(--radio-borde);
+  overflow-x: auto;
+  margin: var(--espacio-sm) 0;
+  white-space: pre;
+  position: relative;
+}
+
+.bloque-codigo::before {
+  content: attr(data-lenguaje);
+  position: absolute;
+  top: -0.55rem;
+  left: 1rem;
+  background: var(--color-acento);
+  color: var(--color-papel);
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  padding: 0.15em 0.55em;
+  border-radius: 999px;
+}
+
+.bloque-codigo .tok-etiqueta { color: #7fb3ff; }
+.bloque-codigo .tok-atributo { color: #f2c879; }
+.bloque-codigo .tok-valor    { color: #9fdca0; }
+.bloque-codigo .tok-comentario { color: #8a8275; font-style: italic; }
+.bloque-codigo .tok-propiedad { color: #7fc9b0; }
+.bloque-codigo .tok-selector  { color: #f2a679; }
+
+/* ---- 8. TARJETAS DE EXPLICACIÓN (sintaxis, especificidad, etc.) ----------- */
+.tarjeta {
+  background: #fff;
+  border: 1px solid var(--color-linea);
+  border-radius: var(--radio-borde);
+  padding: var(--espacio-md);
+  box-shadow: var(--sombra-ficha);
+}
+
+.rejilla-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--espacio-md);
+}
+
+.rejilla-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--espacio-md);
+}
+
+@media (max-width: 760px) {
+  .rejilla-2,
+  .rejilla-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- 9. DIAGRAMA DE SINTAXIS CSS ------------------------------------------ */
+.diagrama-sintaxis {
+  background: var(--color-tinta);
+  border-radius: var(--radio-borde);
+  padding: var(--espacio-lg) var(--espacio-md);
+  margin: var(--espacio-md) 0;
+  overflow-x: auto;
+}
+
+.diagrama-sintaxis__formula {
+  font-family: var(--fuente-codigo);
+  font-size: clamp(1rem, 3vw, 1.6rem);
+  color: #f3ece0;
+  white-space: nowrap;
+  text-align: center;
+  margin-bottom: var(--espacio-md);
+}
+
+.diagrama-sintaxis__formula .pieza {
+  padding: 0.1em 0.3em;
+  border-radius: 3px;
+}
+
+.pieza--selector  { background: rgba(242,166,121,0.18); color: #f2a679; }
+.pieza--propiedad { background: rgba(127,201,176,0.18); color: #7fc9b0; }
+.pieza--valor     { background: rgba(159,220,160,0.18); color: #9fdca0; }
+.pieza--puntuacion { color: #8a8275; }
+
+.diagrama-sintaxis__leyenda {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--espacio-md);
+  font-family: var(--fuente-codigo);
+  font-size: 0.82rem;
+}
+
+.diagrama-sintaxis__leyenda li {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  color: #c9c1b3;
+}
+
+.diagrama-sintaxis__leyenda .punto {
+  width: 0.7em;
+  height: 0.7em;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* ---- 10. TABLAS ------------------------------------------------------------ */
+.envoltorio-tabla {
+  overflow-x: auto;
+  border-radius: var(--radio-borde);
+  border: 1px solid var(--color-linea);
+  box-shadow: var(--sombra-ficha);
+  margin: var(--espacio-sm) 0 var(--espacio-lg);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  font-size: 0.93rem;
+  min-width: 760px;
+}
+
+caption {
+  text-align: left;
+  font-family: var(--fuente-titulo);
+  font-size: 1.1rem;
+  padding: var(--espacio-sm) var(--espacio-md);
+  background: var(--color-papel-sombra);
+  caption-side: top;
+}
+
+thead th {
+  text-align: left;
+  font-family: var(--fuente-cuerpo);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.85em 1em;
+  border-bottom: 2px solid var(--color-tinta);
+}
+
+.seccion--html thead th { background: var(--color-html-suave); color: var(--color-html); }
+.seccion--css  thead th { background: var(--color-css-suave);  color: var(--color-css); }
+
+tbody td {
+  padding: 0.8em 1em;
+  border-bottom: 1px solid var(--color-linea);
+  vertical-align: top;
+}
+
+tbody td code {
+  white-space: nowrap;
+}
+
+tbody tr:nth-child(even) {
+  background: rgba(33, 28, 22, 0.025);
+}
+
+tbody tr:hover {
+  background: var(--color-acento-suave);
+}
+
+.col-video {
+  white-space: nowrap;
+  text-align: center;
+  font-size: 0.85rem;
+}
+
+.enlace-video {
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.no-disponible {
+  color: var(--color-tinta-suave);
+  font-style: italic;
+  font-size: 0.85rem;
+}
+
+/* ---- 11. EJEMPLOS RENDERIZADOS (demostraciones en vivo) ------------------- */
+.demo {
+  border: 1px dashed var(--color-linea);
+  border-radius: var(--radio-borde);
+  padding: var(--espacio-sm) var(--espacio-md);
+  background: var(--color-papel-sombra);
+  margin: 0.5em 0 1em;
+  font-size: 0.95rem;
+}
+
+.demo::before {
+  content: "Resultado";
+  display: block;
+  font-family: var(--fuente-codigo);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-tinta-suave);
+  margin-bottom: 0.5em;
+}
+
+/* ---- 12. SUBSECCIONES DE SELECTORES (acordeón visual tipo ficha) ---------- */
+.ficha-selector {
+  border: 1px solid var(--color-linea);
+  border-left: 4px solid var(--color-acento);
+  border-radius: var(--radio-borde);
+  padding: var(--espacio-md);
+  margin-bottom: var(--espacio-md);
+  background: #fff;
+}
+
+.ficha-selector h4 {
+  color: var(--color-acento);
+  margin-bottom: 0.3em;
+}
+
+.ficha-selector p {
+  color: var(--color-tinta-suave);
+  margin-bottom: 0.6em;
+  font-size: 0.95rem;
+}
+
+/* ---- 13. SECCIÓN ADICIONAL (especificidad, unidades, flexbox, etc.) ------- */
+.tarjetas-extra {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: var(--espacio-md);
+}
+
+.tarjeta-extra {
+  background: #fff;
+  border: 1px solid var(--color-linea);
+  border-top: 4px solid var(--color-css);
+  border-radius: var(--radio-borde);
+  padding: var(--espacio-md);
+  box-shadow: var(--sombra-ficha);
+}
+
+.tarjeta-extra h4 {
+  margin-bottom: 0.4em;
+}
+
+.tarjeta-extra p,
+.tarjeta-extra ul {
+  font-size: 0.93rem;
+  color: var(--color-tinta-suave);
+}
+
+.tarjeta-extra ul {
+  margin-top: 0.5em;
+  padding-left: 0.2em;
+}
+
+.tarjeta-extra li {
+  margin-bottom: 0.3em;
+}
+
+/* ---- 14. PIE DE PÁGINA ----------------------------------------------------- */
+.pie-sitio {
+  max-width: var(--ancho-maximo);
+  margin: 0 auto;
+  padding: var(--espacio-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--espacio-sm);
+  color: var(--color-tinta-suave);
+  font-size: 0.88rem;
+  border-top: 1px solid var(--color-linea);
+}
+
+.pie-sitio a {
+  color: var(--color-tinta);
+}
+
+/* ---- 15. BOTÓN VOLVER ARRIBA ----------------------------------------------- */
+.volver-arriba {
+  display: inline-block;
+  font-family: var(--fuente-codigo);
+  font-size: 0.78rem;
+  color: var(--color-tinta-suave);
+  text-decoration: none;
+  border: 1px solid var(--color-linea);
+  padding: 0.3em 0.7em;
+  border-radius: 999px;
+  margin-top: var(--espacio-md);
+}
+
+.volver-arriba:hover {
+  border-color: var(--color-acento);
+  color: var(--color-acento);
+}
+
+/* ---- 16. RESPONSIVIDAD ----------------------------------------------------- */
+@media (max-width: 900px) {
+  .cabecera-sitio,
+  .seccion,
+  .pie-sitio {
+    padding-left: var(--espacio-md);
+    padding-right: var(--espacio-md);
+  }
+
+  .nav-principal__interior {
+    padding: 0 var(--espacio-md);
+  }
+}
+
+@media (max-width: 600px) {
+  body { font-size: 16px; }
+
+  .nav-principal__lista {
+    gap: 0.1rem;
+  }
+
+  .nav-principal__lista a {
+    font-size: 0.82rem;
+    padding: 0.4em 0.55em;
+  }
+
+  table { min-width: 600px; }
+}
+
+/* ---- 17. ACCESIBILIDAD: FOCO VISIBLE --------------------------------------- */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+/* ---- 18. RESPETO A PREFERENCIA DE MOVIMIENTO REDUCIDO ---------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
